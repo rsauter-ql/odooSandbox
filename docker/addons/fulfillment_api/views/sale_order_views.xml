@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Fügt die externe Referenz und den Fulfillment-Auftragstyp direkt im
+         Auftragsformular ein, gleich neben der Odoo-internen Auftragsnummer.
+         So ist die Referenz, die das OSS/BSS vergeben hat, ohne Entwicklermodus
+         sichtbar - wichtig für den Support/Betrieb, wenn jemand bei einer
+         Kundenanfrage schnell zuordnen muss, welcher externe Auftrag das ist. -->
+    <record id="view_order_form_fulfillment_api" model="ir.ui.view">
+        <field name="name">sale.order.form.fulfillment.api</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="before">
+                <field name="x_external_ref" string="Externe Referenz (OSS/BSS)" readonly="1"/>
+                <field name="x_order_type" string="Fulfillment-Typ" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Zeigt die externe Referenz auch in der Listenansicht der Aufträge,
+         damit man danach suchen/filtern kann, ohne jeden Auftrag einzeln zu öffnen. -->
+    <record id="view_order_tree_fulfillment_api" model="ir.ui.view">
+        <field name="name">sale.order.tree.fulfillment.api</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="x_external_ref" string="Externe Referenz"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
